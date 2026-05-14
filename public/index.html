@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Image Detector</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="28" height="28" rx="8" fill="#6C63FF"/>
+          <path d="M8 14.5L12 18.5L20 10" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="20" cy="9" r="3" fill="#FF6584"/>
+        </svg>
+        <span>AI Image Detector</span>
+      </div>
+      <span class="badge" id="api-status">Checking API...</span>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Upload Section -->
+    <section class="upload-section" id="upload-section">
+      <div class="drop-zone" id="drop-zone">
+        <div class="drop-icon">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="4" width="40" height="40" rx="10" fill="#F0EFFE"/>
+            <path d="M16 30L22 22L27 28L31 24L36 30" stroke="#6C63FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="19" cy="19" r="3" fill="#6C63FF" opacity="0.5"/>
+            <path d="M24 10V18M24 18L21 15M24 18L27 15" stroke="#6C63FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <p class="drop-title">Drop an image here or click to upload</p>
+        <p class="drop-sub">Supports JPG, PNG, WEBP — max 10 MB</p>
+        <button class="btn-primary" onclick="document.getElementById('file-input').click()">Choose Image</button>
+        <input type="file" id="file-input" accept="image/*" style="display:none" />
+      </div>
+      <div id="error-msg" class="error-msg" style="display:none"></div>
+    </section>
+
+    <!-- Preview Section -->
+    <section id="preview-section" style="display:none">
+      <div class="preview-card">
+        <img id="preview-img" src="" alt="Uploaded image" />
+        <div class="preview-meta">
+          <span id="file-name" class="file-name"></span>
+          <div class="preview-actions">
+            <button class="btn-secondary" onclick="resetTool()">Change image</button>
+            <button class="btn-primary" id="analyze-btn" onclick="analyzeImage()">
+              <span id="btn-text">Analyze with Groq</span>
+              <div class="btn-spinner" id="btn-spinner" style="display:none"></div>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div id="error-msg2" class="error-msg" style="display:none"></div>
+    </section>
+
+    <!-- Loading Section -->
+    <section id="loading-section" style="display:none">
+      <div class="loading-card">
+        <div class="big-spinner"></div>
+        <p class="loading-title" id="loading-msg">Sending to Groq vision model...</p>
+        <p class="loading-sub">LLaMA 4 Scout is analyzing your image for AI artifacts</p>
+      </div>
+    </section>
+
+    <!-- Results Section -->
+    <section id="result-section" style="display:none">
+
+      <div class="verdict-banner" id="verdict-banner">
+        <div class="verdict-left">
+          <div class="verdict-icon-wrap" id="verdict-icon-wrap">
+            <svg id="verdict-icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+          <div>
+            <p class="verdict-label" id="verdict-label">AI Generated</p>
+            <p class="verdict-sub" id="verdict-sub">High confidence</p>
+          </div>
+        </div>
+        <span class="verdict-pill" id="verdict-pill">AI Generated</span>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <p class="metric-label">AI likelihood</p>
+          <p class="metric-value danger" id="ai-score">—</p>
+        </div>
+        <div class="metric-card">
+          <p class="metric-label">Real likelihood</p>
+          <p class="metric-value success" id="real-score">—</p>
+        </div>
+        <div class="metric-card">
+          <p class="metric-label">Confidence</p>
+          <p class="metric-value" id="confidence-score">—</p>
+        </div>
+        <div class="metric-card">
+          <p class="metric-label">Model</p>
+          <p class="metric-value model-name">LLaMA 4</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">ML signal analysis</h2>
+        <div id="signals-list"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Detected features</h2>
+        <div id="features-list" class="features-list"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Model reasoning</h2>
+        <p id="reasoning-text" class="reasoning-text"></p>
+      </div>
+
+      <button class="btn-secondary full-width" onclick="resetTool()">Analyze another image</button>
+
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>Powered by <a href="https://console.groq.com" target="_blank">Groq</a> · LLaMA 4 Scout Vision · Built with Node.js + Express</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
